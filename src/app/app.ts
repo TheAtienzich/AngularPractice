@@ -1,8 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { ProductoCard } from './producto-card/producto-card';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, ProductoCard],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

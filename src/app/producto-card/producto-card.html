@@ -1,0 +1,14 @@
+<!doctype html>
+<ul>
+  @for (p of productos; track p.id; let i = $index) {
+    <li [class.agotado]="p.stock === 0">
+      {{ i + 1 }}. {{ p.nombre }}: {{ p.precio }} Stock: {{ p.stock }}
+      <button type="button" [disabled]="p.stock === 0">Comprar</button>
+    </li>
+  } @empty {
+    <p>Sin productos</p>
+  }
+</ul>
+
+<input #filtro type="text" />
+<button type="button" (click)="mostrar(filtro.value)">Mostrar</button>
