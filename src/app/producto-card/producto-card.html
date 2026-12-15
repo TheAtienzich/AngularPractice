@@ -10,5 +10,14 @@
   }
 </ul>
 
+<button type="button" (click)="this.count.update((v) => v - 1)">-1</button>
+<button type="button" (click)="this.count.set(0)">RESET</button>
+<button typ.e="button" (click)="this.count.update((v) => v + 1)">+1</button>
+
+@let txt = esPar() ? 'Par' : 'Impar';
+<p>Es {{ txt }}</p>
+<p>Count: {{ count() }}</p>
+<br />
+
 <input #filtro type="text" />
 <button type="button" (click)="mostrar(filtro.value)">Mostrar</button>

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, signal, computed } from '@angular/core';
 import { Producto } from '../interfaces/producto';
 @Component({
   imports: [],
@@ -14,7 +14,26 @@ export class ProductoCard {
     { nombre: 'Pollo', precio: 12, src: 'link', stock: 5 },
   ];
 
+  nuevoProducto: Producto = { id: 0, nombre: '', precio: 0, src: '', stock: 0 };
+
   mostrar(texto: string) {
     console.log(texto);
   }
+  /*#changeDetector = inject(ChangeDetectorRef);
+
+  changeImage(fileInput: HTMLInputElement) {
+    // Referencia directa al input
+    if (!fileInput.files?.length) return;
+      const reader = new FileReader();
+      reader.readAsDataURL(fileInput.files[0]);
+      reader.addEventListener('loadend', () => {
+        this.nuevoProducto.src= reader.result as string; // Cambio asíncrono
+        this.#changeDetector.markForCheck(); // Marcamos componente como dirty
+      });
+    }
+  }*/
+  showImage = signal(true); //Signal Normal
+
+  count = signal(0);
+  esPar = computed(() => this.count() % 2 == 0);
 }
